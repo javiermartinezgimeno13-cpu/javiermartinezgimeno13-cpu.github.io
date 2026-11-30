@@ -51,6 +51,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;borde
 <section class="card hidden" id="sPend">
   <h2>2 · Publicaciones pendientes de confirmar</h2>
   <p class="nota">Revisa cada vídeo y elige quién puede verlo. Nada se publica en TikTok sin tu confirmación. A la hora indicada, el publicador sube el vídeo con exactamente lo que hayas elegido aquí.</p>
+  <div class="post" id="lote" style="display:block"><b>Confirmar todos los pendientes a la vez</b>
+    <label class="t">¿Quién puede verlos?</label><select id="pvT"><option value="">Elige una opción</option></select>
+    <div class="chk"><input type="checkbox" id="cmT"><span>Permitir comentar</span></div>
+    <div class="chk"><input type="checkbox" id="duT"><span>Permitir dúo</span></div>
+    <div class="chk"><input type="checkbox" id="stT"><span>Permitir pegar</span></div>
+    <p class="nota">Se aplica a todos los vídeos de la lista, con su descripción y sin divulgación de marca. Al publicar, aceptas la <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Confirmación de uso de música</a> de TikTok.</p>
+    <button class="pri" id="okT" disabled>Confirmar todos</button> <span class="nota" id="msgT"></span></div>
   <div id="lista"></div>
 </section>
 
@@ -115,6 +122,14 @@ function pintarLista(){
   const L=$('lista');L.innerHTML='';const P=pendientes();
   if(!P.length){L.innerHTML='<p class="nota">No hay vídeos pendientes.</p>';return}
   const opts=(CRE&&CRE.privacy_level_options)||Object.keys(PRIV);
+  $('pvT').innerHTML='<option value="">Elige una opción</option>'+opts.map(o=>`<option value="${o}">${PRIV[o]||o}</option>`).join('');
+  ['cmT','duT','stT'].forEach((k,j)=>{if(CRE&&CRE[['comment_disabled','duet_disabled','stitch_disabled'][j]])$(k).disabled=true});
+  $('pvT').onchange=()=>{$('okT').disabled=!$('pvT').value};
+  $('okT').onclick=async()=>{$('okT').disabled=true;$('msgT').textContent='Guardando…';const t=new Date().toISOString();
+    P.slice(0,15).forEach(v=>{CONF[v.archivo]={titulo:v.texto_tiktok||'',privacy_level:$('pvT').value,disable_comment:!$('cmT').checked,disable_duet:!$('duT').checked,disable_stitch:!$('stT').checked,brand_organic_toggle:false,brand_content_toggle:false,confirmado:t}});
+    try{CONFSHA=await escribir('sistema/tiktok_confirmaciones.json',CONF,CONFSHA,'Confirmación TikTok: '+Math.min(P.length,15)+' vídeos');
+      $('msgT').innerHTML='<span class="ok">Confirmados '+Math.min(P.length,15)+' vídeos.</span>';pintarLista();pintarEstado()}
+    catch(e){$('msgT').innerHTML='<span class="err">No se pudo guardar ('+e.message+').</span>';$('okT').disabled=false}};
   P.slice(0,15).forEach((v,i)=>{
     const c=CONF[v.archivo];const d=document.createElement('div');d.className='post';
     d.innerHTML=`<div class="v"><video id="vid${i}" controls playsinline preload="none"></video><button class="sec" id="ver${i}" style="margin-top:6px">Ver vídeo</button></div>
