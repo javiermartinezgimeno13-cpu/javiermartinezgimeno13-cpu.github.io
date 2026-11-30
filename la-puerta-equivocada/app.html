@@ -165,7 +165,9 @@ function pintarLista(){
       CONF[v.archivo]={titulo:$('tit'+i).value,privacy_level:$('pv'+i).value,disable_comment:!$('cm'+i).checked,disable_duet:!$('du'+i).checked,disable_stitch:!$('st'+i).checked,
         brand_organic_toggle:dc&&$('yo'+i).checked,brand_content_toggle:dc&&$('pa'+i).checked,confirmado:new Date().toISOString()};
       try{CONFSHA=await escribir('sistema/tiktok_confirmaciones.json',CONF,CONFSHA,'Confirmación TikTok: '+v.lista+' '+v.nombre_parte);
-        $('msg'+i).innerHTML='<span class="ok">Confirmado. Se publicará '+hora(v.publicar_en)+'.</span>';pintarEstado()}
+        if(v.demo_tiktok){const m=await (await gh('git/ref/heads/main')).json();await gh('git/refs/heads/disparar',{method:'PATCH',body:JSON.stringify({sha:m.object.sha,force:true})});
+          $('msg'+i).innerHTML='<span class="ok">Confirmado. Publicando ahora; en unos minutos aparecerá en tu perfil.</span>'}
+        else $('msg'+i).innerHTML='<span class="ok">Confirmado. Se publicará '+hora(v.publicar_en)+'.</span>';pintarEstado()}
       catch(e){$('msg'+i).innerHTML='<span class="err">No se pudo guardar ('+e.message+').</span>';$('ok'+i).disabled=false}};
   });
 }
