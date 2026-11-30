@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>envio</title><script>
-const f=new URLSearchParams(location.search).get('f');
-fetch(f+'?x='+Date.now()).then(r=>r.blob()).then(b=>{const t=window.opener||window.parent;t.postMessage({lpe:1,blob:b,nombre:f},'*');document.title='enviado';if(window.opener)setTimeout(()=>window.close(),1500);});
-</script>
