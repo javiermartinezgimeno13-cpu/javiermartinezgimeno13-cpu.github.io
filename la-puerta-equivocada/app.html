@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicador LPE</title>
+<style>
+:root{--bg:#0e0f14;--panel:#171922;--line:#2a2d3a;--txt:#eef0f6;--sub:#9aa0b4;--acc:#fe2c55;--ok:#25c281;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+header img{width:36px;height:36px;border-radius:8px}header b{font-size:18px}header span{color:var(--sub);font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:20px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:19px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.pri{background:var(--acc);color:#fff;font-weight:700}.pri:disabled{opacity:.4;cursor:not-allowed}
+.sec{background:#262938;color:var(--txt)}
+input[type=password],input[type=text],select,textarea{width:100%;background:#0f1118;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+textarea{min-height:90px}
+label.t{display:block;margin:12px 0 5px;color:var(--sub);font-size:13px}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0}
+.creator{display:flex;align-items:center;gap:12px}.av{width:52px;height:52px;border-radius:50%;background:#333 center/cover;flex:0 0 52px}
+.post{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.post .v{flex:0 0 200px}.post .f{flex:1;min-width:260px}
+video{width:200px;aspect-ratio:9/16;border-radius:12px;background:#000}
+.nota{font-size:13px;color:var(--sub)}.nota a{color:#8ab4ff}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn)}.err{color:#ff6b6b}
+.badge{display:inline-block;background:#262938;border-radius:20px;padding:2px 10px;font-size:12px;color:var(--sub);margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><img src="../icono.png" alt=""><div><b>Publicador LPE</b><br><span>La Puerta Equivocada · revisar y confirmar publicaciones en TikTok</span></div></header>
+<main>
+
+<section class="card" id="sAcceso">
+  <h2>Acceso</h2>
+  <p class="nota">Esta pantalla lee y guarda los datos del publicador del canal. Pega aquí la clave de acceso del repositorio del canal (se guarda solo en este navegador).</p>
+  <input type="password" id="gh" placeholder="Clave de acceso del repositorio">
+  <p><button class="sec" id="guardarGh">Guardar</button> <span id="ghEstado" class="nota"></span></p>
+</section>
+
+<section class="card hidden" id="sCuenta">
+  <h2>1 · Cuenta de TikTok</h2>
+  <div class="creator"><div class="av" id="av"></div><div><b id="nick">Sin conectar</b> <span class="nota" id="user"></span><br><span class="nota" id="cuentaNota"></span></div></div>
+  <p class="nota">Permisos que se piden: <span class="badge">user.info.basic</span><span class="badge">video.upload</span><span class="badge">video.publish</span>. Puedes quitar el acceso cuando quieras en TikTok › Ajustes › Seguridad › Apps.</p>
+  <p><button class="pri" id="conectar">Continuar con TikTok</button> <span id="conEstado" class="nota"></span></p>
+</section>
+
+<section class="card hidden" id="sPend">
+  <h2>2 · Publicaciones pendientes de confirmar</h2>
+  <p class="nota">Revisa cada vídeo y elige quién puede verlo. Nada se publica en TikTok sin tu confirmación. A la hora indicada, el publicador sube el vídeo con exactamente lo que hayas elegido aquí.</p>
+  <div id="lista"></div>
+</section>
+
+<section class="card hidden" id="sEstado">
+  <h2>3 · Estado</h2>
+  <table><thead><tr><th>Vídeo</th><th>Hora (Madrid)</th><th>Visibilidad</th><th>Estado</th></tr></thead><tbody id="tabla"></tbody></table>
+  <p class="nota">Tras publicar, TikTok puede tardar unos minutos en procesar el vídeo y mostrarlo en tu perfil.</p>
+</section>
+
+<p class="nota"><a href="condiciones.html">Condiciones</a> · <a href="privacidad.html">Privacidad</a></p>
+</main>
+<script>
+const REPO='javiermartinezgimeno13-cpu/la-puerta-equivocada';
+const CLIENT_KEY='sbaw1t2j3kbrfoh9ze';
+const REDIRECT=location.origin+location.pathname;
+const PRIV={PUBLIC_TO_EVERYONE:'Todo el mundo',MUTUAL_FOLLOW_FRIENDS:'Amigos (os seguís mutuamente)',FOLLOWER_OF_CREATOR:'Seguidores',SELF_ONLY:'Solo yo'};
+const $=id=>document.getElementById(id);
+let tok='';try{tok=localStorage.getItem('lpe_gh')||''}catch(e){}
+const gh=(p,o={})=>fetch('https://api.github.com/repos/'+REPO+'/'+p,{...o,headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw':'application/vnd.github+json',...(o.headers||{})}});
+const leer=async(ruta,ref='main')=>{const r=await gh('contents/'+encodeURIComponent(ruta).replace(/%2F/g,'/')+'?ref='+ref);if(!r.ok)return [null,null];const j=await r.json();return [JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0)))),j.sha]};
+const escribir=async(ruta,obj,sha,msg)=>{const b=new TextEncoder().encode(JSON.stringify(obj,null,1));let s='';b.forEach(x=>s+=String.fromCharCode(x));
+  const r=await gh('contents/'+ruta,{method:'PUT',body:JSON.stringify({message:msg,content:btoa(s),sha:sha||undefined,branch:'main'})});if(!r.ok)throw new Error('GitHub '+r.status);return (await r.json()).content.sha};
+const hora=iso=>new Date(iso).toLocaleString('es-ES',{timeZone:'Europe/Madrid',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let CAL=[],CONF={},CONFSHA=null,CRE=null;
+
+$('gh').value=tok?'••••••••':'';
+$('guardarGh').onclick=()=>{const v=$('gh').value.trim();if(v&&!v.startsWith('•')){tok=v;try{localStorage.setItem('lpe_gh',v)}catch(e){}}cargar()};
+
+async function cargar(){
+  if(!tok){$('ghEstado').textContent='Falta la clave.';return}
+  $('ghEstado').textContent='Cargando…';
+  const [cal]=await leer('sistema/calendario.json');if(!cal){$('ghEstado').innerHTML='<span class="err">No se pudo leer el repositorio. Revisa la clave.</span>';return}
+  CAL=cal;[CONF,CONFSHA]=await leer('sistema/tiktok_confirmaciones.json');CONF=CONF||{};
+  [CRE]=await leer('sistema/tiktok_creador.json');
+  $('ghEstado').innerHTML='<span class="ok">Conectado</span>';$('sAcceso').classList.add('hidden');
+  ['sCuenta','sPend','sEstado'].forEach(i=>$(i).classList.remove('hidden'));
+  pintarCuenta();pintarLista();pintarEstado();await codigoVuelta();
+}
+function pintarCuenta(){
+  if(CRE&&CRE.creator_nickname){$('nick').textContent=CRE.creator_nickname;$('user').textContent='@'+(CRE.creator_username||'');
+    if(CRE.creator_avatar_url)$('av').style.backgroundImage=`url("${CRE.creator_avatar_url}")`;
+    $('cuentaNota').textContent='Publicarás en esta cuenta. Duración máxima por vídeo: '+Math.round((CRE.max_video_post_duration_sec||600)/60)+' min.';
+    $('conectar').textContent='Volver a conectar TikTok';}
+  else $('cuentaNota').textContent='Conecta la cuenta para poder publicar.';
+}
+$('conectar').onclick=()=>{const st=crypto.randomUUID();try{sessionStorage.setItem('lpe_st',st)}catch(e){}
+  location.href='https://www.tiktok.com/v2/auth/authorize/?'+new URLSearchParams({client_key:CLIENT_KEY,scope:'user.info.basic,video.upload,video.publish',response_type:'code',redirect_uri:REDIRECT,state:st})};
+async function codigoVuelta(){
+  const q=new URLSearchParams(location.search);if(!q.get('code'))return;
+  let st='';try{st=sessionStorage.getItem('lpe_st')}catch(e){}
+  if(st&&q.get('state')!==st){$('conEstado').innerHTML='<span class="err">Respuesta no válida. Vuelve a intentarlo.</span>';return}
+  $('conEstado').textContent='Guardando la autorización…';
+  const [,sha]=await leer('sistema/tiktok_auth.json');
+  await escribir('sistema/tiktok_auth.json',{code:q.get('code'),redirect_uri:REDIRECT,fecha:new Date().toISOString()},sha,'Autorización de TikTok');
+  const m=await (await gh('git/ref/heads/main')).json();
+  await gh('git/refs/heads/disparar',{method:'PATCH',body:JSON.stringify({sha:m.object.sha,force:true})});
+  history.replaceState(null,'',REDIRECT);
+  $('conEstado').innerHTML='<span class="ok">Autorizado. La cuenta aparecerá aquí en un par de minutos.</span>';
+}
+function pendientes(){const ahora=Date.now()-36e5;return CAL.filter(v=>!v.tiktok_publicado&&!v.tiktok_enviado&&new Date(v.publicar_en)>ahora).sort((a,b)=>a.publicar_en.localeCompare(b.publicar_en))}
+function pintarLista(){
+  const L=$('lista');L.innerHTML='';const P=pendientes();
+  if(!P.length){L.innerHTML='<p class="nota">No hay vídeos pendientes.</p>';return}
+  const opts=(CRE&&CRE.privacy_level_options)||Object.keys(PRIV);
+  P.slice(0,15).forEach((v,i)=>{
+    const c=CONF[v.archivo];const d=document.createElement('div');d.className='post';
+    d.innerHTML=`<div class="v"><video id="vid${i}" controls playsinline preload="none"></video><button class="sec" id="ver${i}" style="margin-top:6px">Ver vídeo</button></div>
+    <div class="f"><b>${v.lista} · ${v.nombre_parte}</b><br><span class="nota">${hora(v.publicar_en)}</span> ${c?'<span class="badge ok">Confirmado</span>':''}
+    <label class="t">Descripción</label><textarea id="tit${i}">${(c&&c.titulo)||v.texto_tiktok||''}</textarea>
+    <label class="t">¿Quién puede ver este vídeo?</label><select id="pv${i}"><option value="">Elige una opción</option>${opts.map(o=>`<option value="${o}" ${c&&c.privacy_level===o?'selected':''}>${PRIV[o]||o}</option>`).join('')}</select>
+    <label class="t">Permitir a los usuarios</label>
+    <div class="chk"><input type="checkbox" id="cm${i}" ${CRE&&CRE.comment_disabled?'disabled':''} ${c&&!c.disable_comment?'checked':''}><span>Comentar</span></div>
+    <div class="chk"><input type="checkbox" id="du${i}" ${CRE&&CRE.duet_disabled?'disabled':''} ${c&&!c.disable_duet?'checked':''}><span>Dúo</span></div>
+    <div class="chk"><input type="checkbox" id="st${i}" ${CRE&&CRE.stitch_disabled?'disabled':''} ${c&&!c.disable_stitch?'checked':''}><span>Pegar</span></div>
+    <label class="t">Divulgación de contenido</label>
+    <div class="chk"><input type="checkbox" id="dc${i}" ${c&&(c.brand_organic_toggle||c.brand_content_toggle)?'checked':''}><span>Este vídeo promociona una marca, un producto o un servicio</span></div>
+    <div id="dcop${i}" class="${c&&(c.brand_organic_toggle||c.brand_content_toggle)?'':'hidden'}" style="margin-left:24px">
+      <div class="chk"><input type="checkbox" id="yo${i}" ${c&&c.brand_organic_toggle?'checked':''}><span>Tu marca</span></div>
+      <div class="chk"><input type="checkbox" id="pa${i}" ${c&&c.brand_content_toggle?'checked':''}><span>Contenido de marca (colaboración pagada)</span></div>
+      <p class="nota" id="dcn${i}"></p></div>
+    <p class="nota" id="ley${i}">Al publicar, aceptas la <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Confirmación de uso de música</a> de TikTok.</p>
+    <button class="pri" id="ok${i}">Confirmar publicación</button> <span class="nota" id="msg${i}"></span></div>`;
+    L.appendChild(d);
+    const upd=()=>{const dc=$('dc'+i).checked,yo=$('yo'+i).checked,pa=$('pa'+i).checked;$('dcop'+i).classList.toggle('hidden',!dc);
+      const selfo=$('pv'+i).querySelector('option[value=SELF_ONLY]');if(selfo){selfo.disabled=dc&&pa;if(dc&&pa&&$('pv'+i).value==='SELF_ONLY')$('pv'+i).value=''}
+      $('dcn'+i).textContent=dc?(pa?'Se etiquetará como «Colaboración pagada».':yo?'Se etiquetará como «Contenido promocional».':'Elige al menos una opción.'):'';
+      $('ley'+i).innerHTML=dc&&pa?'Al publicar, aceptas la <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Política de contenido de marca</a> y la <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Confirmación de uso de música</a> de TikTok.':'Al publicar, aceptas la <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Confirmación de uso de música</a> de TikTok.';
+      $('ok'+i).disabled=!$('pv'+i).value||(dc&&!yo&&!pa)};
+    ['pv','dc','yo','pa'].forEach(k=>$(k+i).onchange=upd);upd();
+    $('ver'+i).onclick=async()=>{$('ver'+i).textContent='Cargando…';
+      const r=await gh('contents/'+encodeURIComponent(v.archivo).replace(/%2F/g,'/')+'?ref=videos',{raw:true});
+      if(!r.ok){$('ver'+i).textContent='No disponible';return}
+      const vid=$('vid'+i);vid.src=URL.createObjectURL(await r.blob());$('ver'+i).classList.add('hidden');vid.onloadedmetadata=()=>{
+        if(CRE&&CRE.max_video_post_duration_sec&&vid.duration>CRE.max_video_post_duration_sec){$('msg'+i).innerHTML='<span class="err">El vídeo supera la duración máxima de tu cuenta.</span>';$('ok'+i).disabled=true}};vid.play()};
+    $('ok'+i).onclick=async()=>{$('ok'+i).disabled=true;$('msg'+i).textContent='Guardando…';
+      const dc=$('dc'+i).checked;
+      CONF[v.archivo]={titulo:$('tit'+i).value,privacy_level:$('pv'+i).value,disable_comment:!$('cm'+i).checked,disable_duet:!$('du'+i).checked,disable_stitch:!$('st'+i).checked,
+        brand_organic_toggle:dc&&$('yo'+i).checked,brand_content_toggle:dc&&$('pa'+i).checked,confirmado:new Date().toISOString()};
+      try{CONFSHA=await escribir('sistema/tiktok_confirmaciones.json',CONF,CONFSHA,'Confirmación TikTok: '+v.lista+' '+v.nombre_parte);
+        $('msg'+i).innerHTML='<span class="ok">Confirmado. Se publicará '+hora(v.publicar_en)+'.</span>';pintarEstado()}
+      catch(e){$('msg'+i).innerHTML='<span class="err">No se pudo guardar ('+e.message+').</span>';$('ok'+i).disabled=false}};
+  });
+}
+function pintarEstado(){
+  const T=$('tabla');T.innerHTML='';const lim=Date.now()-3*864e5;
+  CAL.filter(v=>new Date(v.publicar_en)>lim).sort((a,b)=>a.publicar_en.localeCompare(b.publicar_en)).slice(0,40).forEach(v=>{
+    const c=CONF[v.archivo];const est=v.tiktok_publicado?'<span class="ok">Publicado</span>':v.tiktok_enviado?'<span class="warn">En tu bandeja de TikTok</span>':c?'Confirmado · programado':'<span class="nota">Pendiente de confirmar</span>';
+    T.insertAdjacentHTML('beforeend',`<tr><td>${v.lista} · ${v.nombre_parte}</td><td>${hora(v.publicar_en)}</td><td>${c?PRIV[c.privacy_level]||c.privacy_level:'—'}</td><td>${est}</td></tr>`)});
+}
+if(tok)cargar();
+</script>
+</body>
+</html>
