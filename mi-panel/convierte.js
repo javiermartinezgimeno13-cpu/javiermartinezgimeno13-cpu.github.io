@@ -1,5 +1,5 @@
 // Convierte los datos del panel personal anterior en paneles, listas y apuntes. Los identificadores son fijos: repetirlo no duplica nada.
-function convierte(V){const P={},L={},F={};let o=Date.now();const h=hoy(),di=(id,n,c,vs)=>P['v-'+id]={nombre:tr(n),c,o:o++,bloques:vs};
+function convierte(V){const P={},L={},F={};let o=Date.now();const h=hoy(),di=(id,n,c,vs)=>P['v-'+id]={nombre:tr(n),c,o:o++,v2:1,bloques:vs};
   const li=(id,n,cs)=>{const i='v-'+id;L[i]={nombre:tr(n),campos:camposTr(cs),o:o++};return i},fi=(l,id,v,t)=>{const x=normaFila(L[l],v);if(Object.keys(x).length)F[l+'-'+id]={l,v:x,o:t??o++}};
   const vis=(b,k)=>vista({...vistaTr(b),id:'v-'+k},{L}),op=(a,...x)=>[...new Set([...a,...x.filter(Boolean)])].slice(0,14),con=(p,vs)=>vs.map((b,i)=>vis(b,p+i));
   const aj=V.ajustes.find(x=>x.id==='dinero')||{},ca=V.ajustes.find(x=>x.id==='cartera')||{},ks=['gastos','inversion','reserva'],N={gastos:'Gastos',inversion:'Inversión',reserva:'Reserva',fuera:'Fuera'},D0={gastos:60,inversion:20,reserva:20},pc=aj.pct||D0;
@@ -10,7 +10,7 @@ function convierte(V){const P={},L={},F={};let o=Date.now();const h=hoy(),di=(id
    const act=ks.map(k=>+pc[k]||0);if(JSON.stringify(act)!==ul)tr_.push({t:tr_.length?o++:0,p:act});
    for(const x of V.gastos)fi(g,x.id,{concepto:cn(x.cat)||x.cat,importe:x.importe,categoria:cn(x.cat),fecha:x.mes===h.slice(0,7)?h:masDias(masMes(x.mes,1)+'-01',-1)});
    for(const x of V.movimientos)fi(m,x.id,{concepto:x.nota,importe:x.importe,sale_de:tr(N[x.de]||''),va_a:tr(N[x.a]||'Fuera'),fecha:x.fecha});
-   const vs=[{t:'reparto',l:a,l2:m,gl:g,gi:0,w:2,rep:ks.map(k=>({n:N[k],p:+pc[k]||0,i:+(aj.inicial||{})[k]||0})),tr:tr_},{t:'rosca',l:g,tit:'En qué gastas'},{t:'cifra',l:g,tit:'Gastado'},{t:'lista',l:a},{t:'lista',l:g},{t:'lista',l:m,w:4}];
+   const vs=[{t:'cifra',l:a,tit:'Ingresado'},{t:'cifra',l:g,tit:'Gastado'},{t:'partes',l:a,w:2},{t:'reparto',l:a,l2:m,gl:g,gi:0,w:2,rep:ks.map(k=>({n:N[k],p:+pc[k]||0,i:+(aj.inicial||{})[k]||0})),tr:tr_},{t:'rosca',l:g,tit:'En qué gastas',w:2},{t:'lista',l:g,w:2},{t:'lista',l:a},{t:'lista',l:m}];
    const lim=cat.filter(c=>+c.presupuesto>0);if(lim.length){const q=li('limites','Límites al mes',[{n:'Categoría',t:'texto'},{n:'Límite',t:'dinero'}]);lim.forEach(c=>fi(q,c.id,{categoria:c.nombre,limite:c.presupuesto}));vs.push({t:'lista',l:q,w:4})}
    di('dinero','Dinero','rosa',con('din',vs))}
   // Inversiones
@@ -22,11 +22,11 @@ function convierte(V){const P={},L={},F={};let o=Date.now();const h=hoy(),di=(id
   // Estudios
   {const t=li('tareas','Fechas y tareas',[{n:'Qué',t:'texto'},{n:'Tipo',t:'opcion',op:op(['Examen','Entrega','Tarea','Hito'],...V.tareas.map(x=>x.tipo))},{n:'Asignatura',t:'texto'},{n:'Fecha',t:'fecha'},{n:'Nota',t:'texto'},{n:'Hecho',t:'si'}]);
    for(const x of V.tareas)fi(t,x.id,{que:x.titulo,tipo:tr(x.tipo||''),asignatura:x.asignatura,fecha:fe(x),nota:nt(x),hecho:!!x.hecho});
-   di('estudios','Estudios','violeta',con('est',[{t:'tareas',l:t},{t:'calendario',l:t},{t:'fechas',l:t,w:2},{t:'rosca',l:t,x:'asignatura',a:'cuenta',p:'todo',w:2}]))}
+   di('estudios','Estudios','violeta',con('est',[{t:'tiempo',l:t,w:4},{t:'tareas',l:t},{t:'calendario',l:t}]))}
   // Futuro
   {const E=['Idea','Preparando','Enviada','En proceso','Oferta','Aceptada','Descartada'],f=li('futuro','Opciones de futuro',[{n:'Nombre',t:'texto'},{n:'Tipo',t:'opcion',op:op(['Máster','Prácticas','Trabajo','Curso','Certificado'],...V.futuro.map(x=>x.tipo))},{n:'Estado',t:'opcion',op:op(E,...V.futuro.map(x=>x.estado))},{n:'Plazo',t:'fecha'},{n:'Nota',t:'texto'}]);
    for(const x of V.futuro)fi(f,x.id,{nombre:x.nombre,tipo:tr(x.tipo||''),estado:tr(x.estado||''),plazo:fe(x),nota:nt(x)});
-   const vs=[{t:'tablero',l:f,x:'estado'},{t:'fechas',l:f,w:2,tit:'Próximos plazos'}];if(V.futuro.some(x=>x.docs?.length)){const d=li('docs','Documentos y pasos',[{n:'Qué',t:'texto'},{n:'Para',t:'texto'},{n:'Hecho',t:'si'}]);for(const x of V.futuro)(x.docs||[]).forEach((q,i)=>fi(d,x.id+'-'+i,{que:q.t,para:x.nombre,hecho:!!q.ok}));vs.push({t:'tareas',l:d})}else vs.push({t:'lista',l:f});
+   const vs=[{t:'tablero',l:f,x:'estado'},{t:'tiempo',l:f,w:4,tit:'Próximos plazos'}];if(V.futuro.some(x=>x.docs?.length)){const d=li('docs','Documentos y pasos',[{n:'Qué',t:'texto'},{n:'Para',t:'texto'},{n:'Hecho',t:'si'}]);for(const x of V.futuro)(x.docs||[]).forEach((q,i)=>fi(d,x.id+'-'+i,{que:q.t,para:x.nombre,hecho:!!q.ok}));vs.push({t:'tareas',l:d})}else vs.push({t:'lista',l:f});
    di('futuro','Futuro','ambar',con('fut',vs))}
   // Hábitos y objetivos
   {const a=li('habitos','Hábitos',[{n:'Hábito',t:'texto'},{n:'Veces por semana',t:'numero'},{n:'Días',t:'dias'}]),b=li('objetivos','Objetivos',[{n:'Objetivo',t:'texto'},{n:'Llevo',t:'numero'},{n:'Meta',t:'numero'},{n:'Unidad',t:'texto'}]);

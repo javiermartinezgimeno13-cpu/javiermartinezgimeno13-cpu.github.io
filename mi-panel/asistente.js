@@ -92,7 +92,8 @@ function una(t,pid){t=aEs(t);const q=llano(t).trim(),P=pid&&S.P[pid];let m;if(!q
     m=t.match(/(?:panel (?:de|para|con)|organizar|controlar|llevar(?: el control de)?|planificar|apuntar|registrar|seguir|sobre)\s+(?:mis?|los|las|el|la|unos|unas|un|una)?\s*(.+?)[.!?]*$/i);if(m){const n=mayus(quitaRelleno(m[1]).split(/\s+(?:y|para|con|que|,)\s+/)[0].slice(0,36));if(n.length>2)return{mensaje:tr('He creado el panel {x} con lo básico: nombre, estado y fecha. Pulsa Editar y luego Editar campos para adaptarlo a lo que quieras apuntar.',{x:n}),ops:[{op:'crear_panel',id:'np',nombre:n},{op:'crear_lista',id:'nl',nombre:n,campos:camposTr([{n:'Nombre',t:'texto'},{n:'Estado',t:'opcion',op:['Pendiente','En curso','Hecho']},{n:'Fecha',t:'fecha'}])},{op:'crear_vista',panel:'np',t:'tablero',l:'nl'},{op:'crear_vista',panel:'np',t:'fechas',l:'nl'},{op:'crear_vista',panel:'np',t:'lista',l:'nl'}]}}}
   if(ap||!/^(quiero|dime|cuentame|puedes|como|que|por que|donde|quien|haz)\b/.test(q)&&(/\d/.test(q)||sacaFecha(t,true)[0])){const r=apunta(t,pid,ap);if(r)return r}
   return null}
-function asistente(t,pid){ // varias órdenes seguidas: "cambia la rosca por barras y ponla arriba"
+function asistente(t,pid){const ms=MS;MS=null;try{return asistente0(t,pid)}finally{MS=ms}}
+function asistente0(t,pid){ // varias órdenes seguidas: "cambia la rosca por barras y ponla arriba"
   const x=una(t,pid);t=aEs(t);const m=t.match(/^(.+?)\s*(?:,|;|\by\b|\bluego\b)+\s*(?:y |luego )?((?:pon|cambia|mueve|a[ñn]ade|quita|borra|apunta|ll[aá]ma|sube|baja)\w*\b.*)$/i);
   if(m&&!/arriba|principio|abajo|final/i.test(m[2])||m&&!x){const a=una(m[1],pid),b=una(m[2],pid);if(a&&b)return{mensaje:a.mensaje+' '+b.mensaje,ops:[...a.ops,...b.ops]};if(a)return{...a,mensaje:a.mensaje+' '+tr('La segunda parte no la he entendido.')}}
   return x}

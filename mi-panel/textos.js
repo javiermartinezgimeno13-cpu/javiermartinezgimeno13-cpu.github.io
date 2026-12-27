@@ -244,7 +244,7 @@ Exámenes|Exams|Examens|Exàmens
 Hábitos|Habits|Habitudes|Hàbits
 Viaje|Trip|Voyage|Viatge
 Escríbelo y ya está|Just write it|Écris-le, c'est tout|Escriu-ho i ja està
-En la barra de abajo pides paneles, apuntas cosas y haces preguntas. Funciona sin internet.|Use the bar below to ask for dashboards, add entries and ask questions. It works offline.|Dans la barre du bas, tu demandes des tableaux, tu notes et tu poses des questions. Ça marche sans internet.|En la barra d'avall demanes panells, apuntes coses i fas preguntes. Funciona sense internet.
+Pulsa Asistente para pedir paneles, apuntar cosas o hacer preguntas. Funciona sin internet.|Tap Assistant to ask for dashboards, add entries or ask questions. It works offline.|Touche Assistant pour demander des tableaux, noter ou poser des questions. Ça marche sans internet.|Prem Assistent per a demanar panells, apuntar coses o fer preguntes. Funciona sense internet.
 20 € en comida ayer|20 € on food yesterday|20 € en alimentation hier|20 € en menjar ahir
 20 € en {x} ayer|20 € on {x} yesterday|20 € en {x} hier|20 € en {x} ahir
 Pon la evolución en barras|Change the trend to bars|Mets l'évolution en barres|Posa l'evolució en barres
@@ -293,7 +293,7 @@ Pulsa Apuntar para añadir lo tuyo.|Tap Add entry to add your own.|Touche Noter 
 Pulsa Editar para cambiar qué se ve y en qué orden.|Tap Edit to change what is shown and in what order.|Touche Modifier pour changer ce qui s'affiche et dans quel ordre.|Prem Editar per a canviar què es veu i en quin ordre.
 En Ajustes eliges los colores, el idioma y la moneda.|In Settings you choose the colours, language and currency.|Dans Réglages, tu choisis les couleurs, la langue et la monnaie.|En Ajustos tries els colors, l'idioma i la moneda.
 Qué puedes pedir|What you can ask for|Ce que tu peux demander|Què pots demanar
-Toca una frase para copiarla en la barra de abajo.|Tap a phrase to copy it to the bar below.|Touche une phrase pour la copier dans la barre du bas.|Toca una frase per a copiar-la en la barra d'avall.
+Toca una frase para copiarla en el asistente.|Tap a phrase to copy it to the assistant.|Touche une phrase pour la copier dans l'assistant.|Toca una frase per a copiar-la en l'assistent.
 El asistente entiende frases habituales como estas. Si algo no lo pilla, dilo de forma más corta o hazlo a mano.|The assistant understands common phrases like these. If it misses something, say it more briefly or do it by hand.|L'assistant comprend des phrases courantes comme celles-ci. S'il ne comprend pas, dis-le plus court ou fais-le à la main.|L'assistent entén frases habituals com aquestes. Si alguna cosa no l'entén, digues-la més curta o fes-ho a mà.
 Qué vista elegir|Which view to choose|Quelle vue choisir|Quina vista triar
 La app te recomienda la que mejor encaja con tus datos. Puedes cambiarla en Editar y luego Cambiar vista.|The app recommends the one that fits your data best. Change it in Edit, then Change view.|L'app conseille la plus adaptée à tes données. Change-la dans Modifier puis Changer la vue.|L'app et recomana la que millor encaixa amb les teues dades. Pots canviar-la en Editar i després Canviar vista.
@@ -710,6 +710,42 @@ Preparando|Preparing|En préparation|Preparant
 En proceso|Under way|En traitement|En procés
 Oferta|Offer|Offre|Oferta
 Aceptada|Accepted|Acceptée|Acceptada
-Descartada|Discarded|Écartée|Descartada`.split('\n')){const[e,a,b,c]=l.split('|').map(x=>x.replace(/§/g,'|'));DIC.en[e]=a;DIC.fr[e]=b;DIC.ca[e]=c}
+Descartada|Discarded|Écartée|Descartada
+Finanzas|Finance|Finances|Finances
+Carrera|Career|Carrière|Carrera
+Personal|Personal|Personnel|Personal
+Otros paneles|Other dashboards|Autres tableaux|Altres panells
+Evolución del reparto|Split over time|Évolution de la répartition|Evolució del repartiment
+Línea de tiempo|Timeline|Chronologie|Línia de temps
+Evolución de tu dinero|Your money over time|Évolution de ton argent|Evolució dels teus diners
+Evolución de tu dinero, 12 meses|Your money, last 12 months|Ton argent sur 12 mois|Evolució dels teus diners, 12 mesos
+Calendario de lo que viene|What's coming up|Calendrier à venir|Calendari del que ve
+Ingresado|Received|Reçu|Ingressat
+Apunta algo y lo verás aquí.|Add something and you'll see it here.|Note quelque chose et tu le verras ici.|Apunta alguna cosa i la veuràs ací.
+Añade antes una vista de Reparto con esta lista.|First add a Split view using this list.|Ajoute d'abord une vue Répartition avec cette liste.|Afig abans una vista de Repartiment amb aquesta llista.
+Apunta un ingreso y verás crecer cada parte.|Add some income and watch each part grow.|Note un revenu et tu verras grandir chaque part.|Apunta un ingrés i veuràs créixer cada part.
+Apuntar un ingreso|Add income|Noter un revenu|Apuntar un ingrés
+Sin datos del mes anterior|No data for the previous month|Pas de données du mois précédent|Sense dades del mes anterior
+respecto al mes anterior|vs previous month|par rapport au mois précédent|respecte al mes anterior
+Disponible: {x}|Available: {x}|Disponible : {x}|Disponible: {x}
+Gastado este mes|Spent this month|Dépensé ce mois-ci|Gastat aquest mes
+Tu cartera|Your portfolio|Ton portefeuille|La teua cartera
+sobre lo aportado|on what you invested|sur le montant versé|sobre l'aportat
+Sin posiciones todavía|No positions yet|Pas encore de positions|Encara sense posicions
+Próxima fecha|Next date|Prochaine date|Pròxima data
+Gastos por categoría|Expenses by category|Dépenses par catégorie|Despeses per categoria
+{x}: la fecha ya ha pasado|{x}: the date has passed|{x} : la date est passée|{x}: la data ja ha passat
+{x} está en negativo: {n}|{x} is below zero: {n}|{x} est en négatif : {n}|{x} està en negatiu: {n}
+Hábitos de hoy|Today's habits|Habitudes du jour|Hàbits de hui
+Todo al día.|All up to date.|Tout est à jour.|Tot al dia.
+Apuntar ingreso|Add income|Noter un revenu|Apuntar ingrés
+Apuntar gasto|Add expense|Noter une dépense|Apuntar despesa
+Vista clara|Light view|Vue claire|Vista clara
+Vista oscura|Dark view|Vue sombre|Vista fosca
+Asistente|Assistant|Assistant|Assistent
+Grupo del menú|Menu group|Groupe du menu|Grup del menú
+Cómo crece cada parte de tu dinero.|How each part of your money grows.|Comment grandit chaque part de ton argent.|Com creix cada part dels teus diners.
+Tus próximas fechas, mes a mes.|Your next dates, month by month.|Tes prochaines dates, mois par mois.|Les teues pròximes dates, mes a mes.
+{n} % que el mes anterior|{n}% vs previous month|{n} % par rapport au mois précédent|{n} % que el mes anterior`.split('\n')){const[e,a,b,c]=l.split('|').map(x=>x.replace(/§/g,'|'));DIC.en[e]=a;DIC.fr[e]=b;DIC.ca[e]=c}
 
 aplicaAj();
