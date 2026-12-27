@@ -587,6 +587,129 @@ Producto|Product|Produit|Producte
 Comprado|Bought|Acheté|Comprat
 Leche|Milk|Lait|Llet
 Fruta|Fruit|Fruits|Fruita
-Pan|Bread|Pain|Pa`.split('\n')){const[e,a,b,c]=l.split('|').map(x=>x.replace(/§/g,'|'));DIC.en[e]=a;DIC.fr[e]=b;DIC.ca[e]=c}
+Pan|Bread|Pain|Pa
+Inversión|Investment|Investissement|Inversió
+Reserva|Reserve|Réserve|Reserva
+Reparto|Split|Répartition|Repartiment
+Cartera|Portfolio|Portefeuille|Cartera
+Disponible en total|Available in total|Disponible au total|Disponible en total
+Cambiar reparto|Change split|Modifier la répartition|Canviar repartiment
+Ganancia|Gain|Gain|Guany
+Aportar|Contribute|Verser|Aportar
+Posición|Position|Position|Posició
+Peso en la cartera|Share of portfolio|Poids dans le portefeuille|Pes en la cartera
+Los porcentajes nuevos se aplican a lo que apuntes a partir de ahora.|New percentages apply to what you add from now on.|Les nouveaux pourcentages s'appliquent à ce que tu notes désormais.|Els percentatges nous s'apliquen al que apuntes a partir d'ara.
+Parte|Part|Part|Part
+Ya tenías|Already had|Déjà là|Ja tenies
+Añadir otra parte|Add another part|Ajouter une part|Afegir una altra part
+Lista de gastos que se resta|Expense list to subtract|Liste de dépenses à déduire|Llista de despeses que es resta
+Ninguna|None|Aucune|Cap
+Los gastos salen de|Expenses come out of|Les dépenses sortent de|Les despeses ixen de
+Lista de movimientos entre partes|List of moves between parts|Liste des mouvements entre parts|Llista de moviments entre parts
+Hay una parte sin nombre.|One part has no name.|Une part n'a pas de nom.|Hi ha una part sense nom.
+Hay dos partes con el mismo nombre.|Two parts have the same name.|Deux parts ont le même nom.|Hi ha dues parts amb el mateix nom.
+Revisa los números.|Check the numbers.|Vérifie les nombres.|Revisa els números.
+Los porcentajes tienen que sumar 100.|The percentages must add up to 100.|Les pourcentages doivent totaliser 100.|Els percentatges han de sumar 100.
+Elige dos listas distintas.|Choose two different lists.|Choisis deux listes différentes.|Tria dues llistes diferents.
+Reparto cambiado|Split changed|Répartition modifiée|Repartiment canviat
+Sale de|Comes from|Vient de|Ix de
+Va a|Goes to|Va vers|Va a
+De ningún sitio|Nowhere|De nulle part|De cap lloc
+Se suma a lo aportado y al valor de esa posición.|It's added to that position's invested amount and value.|C'est ajouté au montant versé et à la valeur de cette position.|Se suma a l'aportat i al valor d'eixa posició.
+Aportación apuntada|Contribution added|Versement noté|Aportació apuntada
+Aportación a {x}|Contribution to {x}|Versement sur {x}|Aportació a {x}
+Comparar con|Compare with|Comparer avec|Comparar amb
+Nada|Nothing|Rien|Res
+Aportado|Invested|Versé|Aportat
+Ha entrado {a} · Ha salido {b}|In {a} · Out {b}|Entré {a} · Sorti {b}|Ha entrat {a} · Ha eixit {b}
+Suma: {n} %|Total: {n}%|Total : {n} %|Suma: {n} %
+Se guardan en este dispositivo y en tu cuenta. Puedes descargar una copia cuando quieras.|Stored on this device and in your account. You can download a copy whenever you like.|Enregistrées sur cet appareil et dans ton compte. Tu peux télécharger une copie quand tu veux.|Es guarden en aquest dispositiu i en el teu compte. Pots descarregar una còpia quan vulgues.
+Se borrarán todos tus paneles y apuntes de tu cuenta y de todos tus dispositivos. No se puede deshacer.|All your dashboards and entries will be deleted from your account and all your devices. This can't be undone.|Tous tes tableaux et notes seront supprimés de ton compte et de tous tes appareils. C'est irréversible.|S'esborraran tots els teus panells i apunts del teu compte i de tots els teus dispositius. No es pot desfer.
+Borrado aquí. Se borrará de tu cuenta cuando haya conexión.|Deleted here. It will be deleted from your account once you're online.|Supprimé ici. Ce sera supprimé de ton compte dès que tu seras en ligne.|Esborrat ací. S'esborrarà del teu compte quan hi haja connexió.
+Todo lo que escribes se queda en tu dispositivo, sin cuenta y sin enviarse a nadie, salvo que decidas sincronizarlo.|Everything you write stays on your device, with no account and sent to no one, unless you choose to sync it.|Tout ce que tu écris reste sur ton appareil, sans compte et sans envoi à personne, sauf si tu choisis de le synchroniser.|Tot el que escrius es queda en el teu dispositiu, sense compte i sense enviar-se a ningú, llevat que decidisques sincronitzar-ho.
+Si entras con una cuenta para sincronizar, una copia de tus paneles se guarda también en Supabase, en servidores de la Unión Europea, y solo se puede leer con tu contraseña o por quien administra esta web.|If you sign in to sync, a copy of your dashboards is also stored in Supabase, on servers in the European Union, readable only with your password or by whoever runs this site.|Si tu te connectes pour synchroniser, une copie de tes tableaux est aussi enregistrée chez Supabase, sur des serveurs de l'Union européenne, lisible uniquement avec ton mot de passe ou par l'administrateur de ce site.|Si entres amb un compte per a sincronitzar, una còpia dels teus panells es guarda també en Supabase, en servidors de la Unió Europea, i només es pot llegir amb la teua contrasenya o per qui administra aquesta web.
+Sin conexión|Offline|Hors ligne|Sense connexió
+No se ha podido sincronizar|Couldn't sync|Synchronisation impossible|No s'ha pogut sincronitzar
+Sincronizando…|Syncing…|Synchronisation…|Sincronitzant…
+Sincronizado|Synced|Synchronisé|Sincronitzat
+Conectando…|Connecting…|Connexion…|Connectant…
+Tu sesión ha caducado. Vuelve a entrar; tus datos siguen aquí.|Your session expired. Sign in again; your data is still here.|Ta session a expiré. Reconnecte-toi ; tes données sont toujours là.|La teua sessió ha caducat. Torna a entrar; les teues dades continuen ací.
+Copiar|Copy|Copier|Copiar
+He encontrado {n} {n§apunte§apuntes} de tu panel anterior. ¿Los copio aquí como paneles? El panel anterior no cambia.|I found {n} {n§entry§entries} from your previous dashboard. Copy them here as dashboards? The previous one won't change.|J'ai trouvé {n} {n§note§notes} de ton ancien tableau. Les copier ici sous forme de tableaux ? L'ancien ne change pas.|He trobat {n} {n§apunt§apunts} del teu panell anterior. Els copie ací com a panells? El panell anterior no canvia.
+Sincronización|Sync|Synchronisation|Sincronització
+Sincronizar ahora|Sync now|Synchroniser maintenant|Sincronitzar ara
+Cerrar sesión|Sign out|Se déconnecter|Tancar sessió
+Has entrado como {x}. Tus paneles aparecen en todos los dispositivos donde entres con esta cuenta.|You're signed in as {x}. Your dashboards appear on every device where you use this account.|Tu es connecté en tant que {x}. Tes tableaux apparaissent sur tous les appareils où tu utilises ce compte.|Has entrat com a {x}. Els teus panells apareixen en tots els dispositius on entres amb aquest compte.
+Opcional. Con una cuenta tienes los mismos paneles en el ordenador y en el móvil. De momento solo pueden entrar las cuentas invitadas.|Optional. With an account you have the same dashboards on your computer and phone. For now, only invited accounts can sign in.|Facultatif. Avec un compte, tu retrouves les mêmes tableaux sur ordinateur et téléphone. Pour l'instant, seuls les comptes invités peuvent se connecter.|Opcional. Amb un compte tens els mateixos panells en l'ordinador i en el mòbil. De moment només poden entrar els comptes convidats.
+Correo|Email|E-mail|Correu
+Contraseña|Password|Mot de passe|Contrasenya
+Entrar|Sign in|Se connecter|Entrar
+Escribe tu correo y tu contraseña.|Enter your email and password.|Écris ton e-mail et ton mot de passe.|Escriu el teu correu i la teua contrasenya.
+Demasiados intentos. Espera un minuto.|Too many attempts. Wait a minute.|Trop de tentatives. Attends une minute.|Massa intents. Espera un minut.
+El correo o la contraseña no son correctos.|The email or password is incorrect.|L'e-mail ou le mot de passe est incorrect.|El correu o la contrasenya no són correctes.
+El servidor no responde. Prueba dentro de un rato.|The server isn't responding. Try again later.|Le serveur ne répond pas. Réessaie plus tard.|El servidor no respon. Prova-ho d'ací a una estona.
+No hay conexión. Comprueba internet y prueba otra vez.|No connection. Check your internet and try again.|Pas de connexion. Vérifie internet et réessaie.|No hi ha connexió. Comprova internet i torna-ho a provar.
+No se ha podido sincronizar. Conéctate a internet antes de salir para no perder cambios.|Couldn't sync. Go online before signing out so you don't lose changes.|Synchronisation impossible. Connecte-toi à internet avant de te déconnecter pour ne rien perdre.|No s'ha pogut sincronitzar. Connecta't a internet abans d'eixir per a no perdre canvis.
+Se quitarán tus paneles de este dispositivo. Siguen en tu cuenta y vuelven al entrar otra vez.|Your dashboards will be removed from this device. They stay in your account and come back when you sign in again.|Tes tableaux seront retirés de cet appareil. Ils restent dans ton compte et reviennent à la prochaine connexion.|Es llevaran els teus panells d'aquest dispositiu. Continuen en el teu compte i tornen quan entres una altra vegada.
+Fuera|Out|Dehors|Fora
+Fecha aproximada: solo se sabe el mes.|Approximate date: only the month is known.|Date approximative : seul le mois est connu.|Data aproximada: només se sap el mes.
+Dividir cada ingreso en partes y ver qué queda en cada una.|Split each income into parts and see what's left in each.|Diviser chaque revenu en parts et voir ce qu'il reste dans chacune.|Dividir cada ingrés en parts i veure què queda en cada una.
+Peso y ganancia de cada inversión.|Share and gain of each investment.|Poids et gain de chaque placement.|Pes i guany de cada inversió.
+Reparto de ingresos|Income split|Répartition des revenus|Repartiment d'ingressos
+Qué parte va a cada cosa|What share goes where|Quelle part va où|Quina part va a cada cosa
+Ingresos|Income|Revenus|Ingressos
+Nómina|Salary|Salaire|Nòmina
+Clases|Tutoring|Cours particuliers|Classes
+Movimientos|Moves|Mouvements|Moviments
+Aportación al fondo|Fund contribution|Versement au fonds|Aportació al fons
+En qué gastas|Where you spend|Où tu dépenses|En què gastes
+Gastado|Spent|Dépensé|Gastat
+Cartera de inversión|Investment portfolio|Portefeuille d'investissement|Cartera d'inversió
+Peso y ganancia de cada posición|Share and gain of each position|Poids et gain de chaque position|Pes i guany de cada posició
+Posiciones|Positions|Positions|Posicions
+Fondo mundial|World fund|Fonds monde|Fons mundial
+Fondo|Fund|Fonds|Fons
+Renta fija|Bonds fund|Obligations|Renda fixa
+Acción|Share|Action|Acció
+Historial|History|Historique|Historial
+ETF|ETF|ETF|ETF
+Bono|Bond|Obligation|Bo
+Depósito|Deposit|Dépôt|Depòsit
+Cripto|Crypto|Crypto|Cripto
+Otro|Other type|Autre type|Un altre
+Total aportado|Total invested|Total versé|Total aportat
+Evolución de tu cartera|Your portfolio over time|Évolution de ton portefeuille|Evolució de la teua cartera
+Límites al mes|Monthly limits|Limites par mois|Límits al mes
+Límite|Limit|Limite|Límit
+Actualizado|Updated|Mis à jour|Actualitzat
+Fechas y tareas|Dates and tasks|Dates et tâches|Dates i tasques
+Estudios|Studies|Études|Estudis
+Opciones de futuro|Future options|Options d'avenir|Opcions de futur
+Próximos plazos|Next deadlines|Prochaines échéances|Pròxims terminis
+Documentos y pasos|Documents and steps|Documents et étapes|Documents i passos
+Para|For|Pour|Per a
+Futuro|Future|Avenir|Futur
+Unidad|Unit|Unité|Unitat
+Papeleo|Paperwork|Paperasse|Paperassa
+Se paga|Paid|Paiement|Es paga
+Cada mes|Every month|Chaque mois|Cada mes
+Cada 3 meses|Every 3 months|Tous les 3 mois|Cada 3 mesos
+Cada año|Every year|Chaque année|Cada any
+Examen|Exam|Examen|Examen
+Entrega|Assignment|Rendu|Lliurament
+Hito|Milestone|Étape clé|Fita
+Máster|Master's|Master|Màster
+Prácticas|Internship|Stage|Pràctiques
+Trabajo|Job|Emploi|Treball
+Curso|Course|Formation|Curs
+Certificado|Certificate|Certificat|Certificat
+Suscripción|Subscription|Abonnement|Subscripció
+Documento|Document|Document|Document
+Idea|Idea|Idée|Idea
+Preparando|Preparing|En préparation|Preparant
+En proceso|Under way|En traitement|En procés
+Oferta|Offer|Offre|Oferta
+Aceptada|Accepted|Acceptée|Acceptada
+Descartada|Discarded|Écartée|Descartada`.split('\n')){const[e,a,b,c]=l.split('|').map(x=>x.replace(/§/g,'|'));DIC.en[e]=a;DIC.fr[e]=b;DIC.ca[e]=c}
 
 aplicaAj();
