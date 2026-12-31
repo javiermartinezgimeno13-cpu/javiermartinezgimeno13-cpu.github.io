@@ -746,6 +746,9 @@ Asistente|Assistant|Assistant|Assistent
 Grupo del menú|Menu group|Groupe du menu|Grup del menú
 Cómo crece cada parte de tu dinero.|How each part of your money grows.|Comment grandit chaque part de ton argent.|Com creix cada part dels teus diners.
 Tus próximas fechas, mes a mes.|Your next dates, month by month.|Tes prochaines dates, mois par mois.|Les teues pròximes dates, mes a mes.
-{n} % que el mes anterior|{n}% vs previous month|{n} % par rapport au mois précédent|{n} % que el mes anterior`.split('\n')){const[e,a,b,c]=l.split('|').map(x=>x.replace(/§/g,'|'));DIC.en[e]=a;DIC.fr[e]=b;DIC.ca[e]=c}
+{n} % que el mes anterior|{n}% vs previous month|{n} % par rapport au mois précédent|{n} % que el mes anterior
+Añadido a tus gastos|Added to your expenses|Ajouté à tes dépenses|Afegit a les teues despeses
+Sumar lo pagado a la lista|Add payments to the list|Ajouter les paiements à la liste|Sumar el pagat a la llista
+Se añade como gasto al marcarlo como hecho o, si se repite, cuando llega su fecha.|It's added as an expense when you mark it done or, if it repeats, when its date arrives.|C'est ajouté comme dépense quand tu le coches ou, si ça se répète, à la date prévue.|S'afig com a despesa quan el marques com a fet o, si es repeteix, quan arriba la data.`.split('\n')){const[e,a,b,c]=l.split('|').map(x=>x.replace(/§/g,'|'));DIC.en[e]=a;DIC.fr[e]=b;DIC.ca[e]=c}
 
 aplicaAj();

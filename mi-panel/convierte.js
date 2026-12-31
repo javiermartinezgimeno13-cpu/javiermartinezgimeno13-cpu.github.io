@@ -33,7 +33,7 @@ function convierte(V){const P={},L={},F={};let o=Date.now();const h=hoy(),di=(id
    for(const x of[...V.habitos].sort((a,b)=>(a.orden||0)-(b.orden||0)))fi(a,x.id,{habito:x.nombre,veces_por_semana:x.meta,dias:x.dias||[]});for(const x of V.objetivos)fi(b,x.id,{objetivo:x.nombre,llevo:x.actual,meta:x.meta,unidad:x.unidad});
    di('habitos','Hábitos','verde',con('hab',[{t:'habitos',l:a,w:4},{t:'progreso',l:b,w:4}]))}
   // Papeleo
-  {const p=li('papeleo','Papeleo',[{n:'Nombre',t:'texto'},{n:'Tipo',t:'opcion',op:['Suscripción','Documento','Compra','Viaje']},{n:'Importe',t:'dinero'},{n:'Se paga',t:'opcion',op:['Cada mes','Cada 3 meses','Cada año']},{n:'Fecha',t:'fecha'},{n:'Hecho',t:'si'}]);L[p].rep='se_paga';
+  {const p=li('papeleo','Papeleo',[{n:'Nombre',t:'texto'},{n:'Tipo',t:'opcion',op:['Suscripción','Documento','Compra','Viaje']},{n:'Importe',t:'dinero'},{n:'Se paga',t:'opcion',op:['Cada mes','Cada 3 meses','Cada año']},{n:'Fecha',t:'fecha'},{n:'Hecho',t:'si'}]);L[p].rep='se_paga';L[p].ga='v-gastos';
    for(const x of V.papeleo)fi(p,x.id,{nombre:x.nombre,tipo:tr(x.tipo||''),importe:x.importe,se_paga:x.tipo==='Suscripción'?tr({mensual:'Cada mes',trimestral:'Cada 3 meses',anual:'Cada año'}[x.cada]||''):undefined,fecha:x.fecha,hecho:!!x.hecho});
    di('papeleo','Papeleo','naranja',con('pap',[{t:'fechas',l:p},{t:'calendario',l:p},{t:'tabla',l:p}]))}
   return{P,L,F}}
